@@ -52,7 +52,7 @@ function Note({ title, description, onEdit, onDelete }: NoteProps) {
                 </span>
             </div>
         </div>
-        <p className="break-words text-xs text-gray-600">
+        <p className="break-words whitespace-pre-wrap text-xs text-gray-600">
             {description}
         </p>
       </div>

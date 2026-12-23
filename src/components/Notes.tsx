@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ChangeEvent } from 'react'
 import Note from './Note'
 import EditNote from './EditNote'
 import MessageDialogue from './MessageDialogue'
@@ -36,6 +36,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
   const [pendingDeletion, setPendingDeletion] = useState<NoteRecord | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
   const [toast, setToast] = useState<ToastMessage | null>(null)
+  const [searchTerm, setSearchTerm] = useState('')
   const [noteState, setNoteState] = useState<NoteState>(() => {
     try {
       return { notes: getNotes(), error: null }
@@ -54,7 +55,14 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
     return () => window.clearTimeout(timeoutId)
   }, [toast])
 
-  function handleSearch(): void {}
+  function handleSearch(event: ChangeEvent<HTMLInputElement>) {
+    setSearchTerm(event.target.value)
+  }
+
+  const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase()
+  const filteredNotes = noteState.notes.filter((note) =>
+    `${note.titre}\n${note.description}`.toLocaleLowerCase().includes(normalizedSearchTerm),
+  )
 
   const handleCloseModal = useCallback(() => {
     setSaveError(null)
@@ -124,6 +132,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
         />
         <input
           onChange={handleSearch}
+          value={searchTerm}
           type="search"
           name="searchInput"
           id="searchInput"
@@ -133,7 +142,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
       </div>
 
       <div className="listNotes flex flex-wrap gap-4">
-        {noteState.notes.map((note) => (
+        {filteredNotes.map((note) => (
           <Note
             key={note.id}
             title={note.titre}
@@ -145,6 +154,11 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
             }}
           />
         ))}
+        {normalizedSearchTerm && filteredNotes.length === 0 && (
+          <p role="status" className="text-sm text-gray-500">
+            Aucune note trouvée.
+          </p>
+        )}
       </div>
 
       {noteState.error && (
