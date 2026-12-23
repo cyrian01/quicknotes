@@ -1,10 +1,18 @@
-import './App.css'
+import { useState } from 'react'
+import Navbar from './components/Navbar'
+import Notes, { type NoteModal } from './components/Notes'
 
 function App() {
+  const [noteModal, setNoteModal] = useState<NoteModal>(null)
 
   return (
     <>
-      <h1 className="text-3xl font-bold underline">Quicknotes project</h1>
+      <Navbar onCreateClick={() => setNoteModal({ mode: 'create' })} />
+      <Notes
+        noteModal={noteModal}
+        onCloseModal={() => setNoteModal(null)}
+        onEditNote={(note) => setNoteModal({ mode: 'edit', note })}
+      />
     </>
   )
 }
