@@ -10,8 +10,10 @@ import {
   getNotes,
   type NoteRecord,
 } from '../services/services'
+import type { User } from '../services/auth'
 
 interface NotesProps {
+  user: User
   noteModal: NoteModal
   onCloseModal: () => void
   onEditNote: (note: NoteRecord) => void
@@ -31,7 +33,7 @@ interface ToastMessage {
   message: string
 }
 
-function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
+function Notes({ user, noteModal, onCloseModal, onEditNote }: NotesProps) {
   const [saveError, setSaveError] = useState<string | null>(null)
   const [pendingDeletion, setPendingDeletion] = useState<NoteRecord | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
@@ -39,7 +41,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
   const [searchTerm, setSearchTerm] = useState('')
   const [noteState, setNoteState] = useState<NoteState>(() => {
     try {
-      return { notes: getNotes(), error: null }
+      return { notes: getNotes(user.id), error: null }
     } catch (error) {
       return {
         notes: [],
@@ -72,7 +74,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
   function handleSaveNote(values: { title: string; description: string }): boolean {
     try {
       if (noteModal?.mode === 'edit') {
-        const updatedNote = editNote(noteModal.note.id, values.title, values.description)
+        const updatedNote = editNote(noteModal.note.id, user.id, values.title, values.description)
         setNoteState((currentState) => ({
           ...currentState,
           notes: currentState.notes.map((note) =>
@@ -80,7 +82,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
           ),
         }))
       } else {
-        const createdNote = addNote(values.title, values.description)
+        const createdNote = addNote(user.id, values.title, values.description)
         setNoteState((currentState) => ({
           ...currentState,
           notes: [...currentState.notes, createdNote],
@@ -99,7 +101,7 @@ function Notes({ noteModal, onCloseModal, onEditNote }: NotesProps) {
     if (!pendingDeletion) return
 
     try {
-      deleteNote(pendingDeletion.id)
+      deleteNote(pendingDeletion.id, user.id)
       setNoteState((currentState) => ({
         ...currentState,
         notes: currentState.notes.filter((note) => note.id !== pendingDeletion.id),
