@@ -15,7 +15,7 @@ function Note({ title, description, onEdit, onDelete }: NoteProps) {
       <div className="cardNote group flex w-full min-w-0 max-w-full flex-col gap-2 rounded-sm border border-gray-100 bg-white p-3 transition hover:shadow-sm sm:p-4 lg:max-w-60">
         <div className="cardHeader flex min-w-0 items-start justify-between gap-3">
             <h3 className="text-sm font-bold text-gray-900">{title}</h3>
-            <div className="cardAction invisible text-xs text-gray-300 flex gap-1 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="cardAction visible flex gap-1 text-xs text-gray-300 opacity-100 transition-opacity sm:invisible sm:opacity-0 sm:group-hover:visible sm:group-hover:opacity-100 sm:group-focus-within:visible sm:group-focus-within:opacity-100">
                 <span className="group/pen relative inline-flex">
                   <button
                     type="button"
