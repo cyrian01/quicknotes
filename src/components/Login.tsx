@@ -37,7 +37,7 @@ function Login({ onLogin }: LoginProps) {
           Quicknotes
         </a>
         <h1 className="mt-8 text-2xl font-bold text-gray-900">Connexion</h1>
-        <p className="mt-2 text-sm text-gray-600">Connectez-vous pour retrouver vos notes.</p>
+        <p className="mt-2 text-sm text-gray-600">Connectez-vous pour retrouver vos notes</p>
 
         <form onSubmit={handleSubmit(submitLogin)} className="mt-7 space-y-5">
           {error && (
