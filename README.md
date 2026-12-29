@@ -11,6 +11,10 @@ Currently, two official plugins are available:
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## Authentification
+
+Les comptes et les notes sont stockés dans le `localStorage` du navigateur. Les mots de passe ne sont pas enregistrés en clair : ils sont dérivés avec PBKDF2 et un sel aléatoire. Cette authentification côté client est destinée à une démonstration locale, pas à protéger des données en production. La récupération du mot de passe nécessite un service d’envoi d’e-mails qui n’est pas configuré.
+
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
